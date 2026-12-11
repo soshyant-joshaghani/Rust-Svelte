@@ -11,6 +11,8 @@ __ctrl__\rust-svelte-ctrl.bat <command>
 | `dev stop all` | Stop host apps and compose |
 | `test all` | Backend and frontend tests |
 | `app create <name>` | Module stub (backend and frontend) |
+| `api types` | Regenerate `frontend/src/lib/api/schema.ts` and `docs/frontend/api-endpoints.md` from the routes (no database needed) |
+| `api spec [--out PATH]` | Only write the OpenAPI document |
 | `prod start` / `prod stop` | Production compose |
 | `logs` | Host and production logs |
 | `flatten` / `restore-flat` | Single-root git history |

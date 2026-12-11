@@ -56,6 +56,7 @@ chmod +x rust-svelte-ctrl.sh
 | Dev stack | `dev run\|stop\|down\|purge\|reset {infra,apps,all}` · `--slim` for lightweight runtime |
 | App scaffold | `app create <name>` |
 | Tests | `test {all,backend,frontend}` |
+| API contract | `api types` (writes `frontend/src/lib/api/schema.ts` and `docs/frontend/api-endpoints.md`) · `api spec` |
 | Local prod smoke | `prod start\|stop\|reset\|backup-acme\|…` |
 | SSH / VM | `setup`, `pubkey`, `clone`, `env`, `start`, `stop`, `update`, `reset`, `backup-acme`, `connect`, … |
 

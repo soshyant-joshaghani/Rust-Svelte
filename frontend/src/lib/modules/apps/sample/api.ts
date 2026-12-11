@@ -1,27 +1,13 @@
+import type { NoteCreate, NotePublic, NoteUpdate } from '$lib/api/schema';
 import { apiBaseUrl } from '$lib/config/backend';
 import { readApi } from '$lib/modules/base/utils/api';
 import { ApiError } from '$lib/modules/base/utils/api-error';
 import { authFetch } from '$lib/modules/base/utils/auth-fetch';
 import { authStore } from '$lib/modules/base/stores/auth';
 
-export type Note = {
-	id: string;
-	title: string;
-	content: string;
-	owner_id: string;
-	created_at: string;
-	updated_at: string;
-};
-
-export type NoteCreate = {
-	title: string;
-	content?: string;
-};
-
-export type NoteUpdate = {
-	title?: string;
-	content?: string;
-};
+// The request and response shapes are generated from the backend (`api types`).
+export type Note = NotePublic;
+export type { NoteCreate, NoteUpdate };
 
 function requireToken(): string {
 	const token = authStore.getToken();

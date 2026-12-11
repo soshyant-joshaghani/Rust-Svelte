@@ -1,14 +1,10 @@
+import type { UserCreate, UserPublic, UserUpdate } from '$lib/api/schema';
 import { apiBaseUrl } from '$lib/config/backend';
 import { readApi } from '$lib/modules/base/utils/api';
 import { authFetch } from '$lib/modules/base/utils/auth-fetch';
 
-export type ManagedUser = {
-	id: string;
-	email: string;
-	full_name: string | null;
-	is_active: boolean;
-	is_superuser: boolean;
-};
+/** A user as the admin API returns it: the generated `UserPublic` (`$lib/api/schema`). */
+export type ManagedUser = UserPublic;
 
 function parseUser(data: Record<string, unknown>): ManagedUser {
 	return {
@@ -28,13 +24,7 @@ export async function listUsers(token: string): Promise<ManagedUser[]> {
 
 export async function createUser(
 	token: string,
-	data: {
-		email: string;
-		password: string;
-		full_name?: string | null;
-		is_active?: boolean;
-		is_superuser?: boolean;
-	}
+	data: UserCreate
 ): Promise<ManagedUser> {
 	const res = await authFetch(token, `${apiBaseUrl()}/base/users/admin`, {
 		method: 'POST',
@@ -47,13 +37,7 @@ export async function createUser(
 export async function updateUser(
 	token: string,
 	userId: string,
-	data: {
-		email?: string;
-		password?: string;
-		full_name?: string | null;
-		is_active?: boolean;
-		is_superuser?: boolean;
-	}
+	data: UserUpdate
 ): Promise<ManagedUser> {
 	const res = await authFetch(token, `${apiBaseUrl()}/base/users/${userId}/admin`, {
 		method: 'PATCH',
